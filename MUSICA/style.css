@@ -1,0 +1,224 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: #121212;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100dvh; /* Ajuste perfecto para Safari en iPhone */
+    padding: 20px;
+}
+
+/* Marco estilo acrílico iluminado */
+.acrylic-frame {
+    background: linear-gradient(145deg, #f5f3eb, #e6e2d3);
+    width: 100%;
+    max-width: 370px;
+    border-radius: 22px;
+    padding: 22px 20px 28px 20px;
+    box-shadow: 
+        0 0 35px rgba(255, 244, 214, 0.35),
+        inset 0 0 15px rgba(255, 255, 255, 0.9),
+        0 15px 35px rgba(0, 0, 0, 0.6);
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Textos superiores */
+.top-header {
+    text-align: center;
+    margin-bottom: 16px;
+    color: #2c2c2c;
+}
+
+.main-quote {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.sub-quote {
+    font-size: 8px;
+    font-weight: 500;
+    color: #666;
+    margin-top: 3px;
+}
+
+/* Cuadro central con imagen de fondo */
+.display-window {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    background-size: cover;
+    background-position: center;
+    background-image: url('img/alvaro.png'); /* Fondo por defecto */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+    transition: background-image 0.5s ease-in-out;
+}
+
+.overlay-dark {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+/* Aro de luz cálida alrededor del disco (Efecto LED de la foto) */
+.vinyl-glow-ring {
+    position: relative;
+    z-index: 2;
+    width: 72%;
+    height: 72%;
+    border-radius: 50%;
+    padding: 5px;
+    background: radial-gradient(circle, rgba(255,248,220,0.95) 0%, rgba(255,223,140,0.4) 70%, transparent 100%);
+    box-shadow: 0 0 25px rgba(255, 236, 179, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Disco de vinilo */
+.vinyl-disc {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle, #1a1a1a 40%, #0d0d0d 100%);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.8);
+    animation: spin 10s linear infinite;
+    animation-play-state: paused;
+}
+
+.vinyl-disc.playing {
+    animation-play-state: running;
+}
+
+/* Surcos del vinilo */
+.vinyl-grooves {
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 
+        inset 0 0 0 8px rgba(255, 255, 255, 0.03),
+        inset 0 0 0 16px rgba(0, 0, 0, 0.4),
+        inset 0 0 0 24px rgba(255, 255, 255, 0.03);
+}
+
+/* Foto central */
+.center-photo {
+    width: 56%;
+    height: 56%;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #e6d5a7;
+    z-index: 3;
+}
+
+.center-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+/* Controles inferiores */
+.player-controls {
+    width: 100%;
+    margin-top: 18px;
+    text-align: center;
+    color: #222;
+}
+
+.song-info h2 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.song-info p {
+    font-size: 11px;
+    color: #666;
+    margin-bottom: 12px;
+}
+
+/* Barra de tiempo */
+.progress-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    color: #555;
+    margin-bottom: 14px;
+}
+
+#progress-bar {
+    flex: 1;
+    -webkit-appearance: none;
+    height: 3px;
+    background: #ccc;
+    border-radius: 2px;
+    outline: none;
+}
+
+#progress-bar::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #222;
+    cursor: pointer;
+}
+
+/* Botones */
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+}
+
+.buttons button {
+    background: none;
+    border: none;
+    font-size: 16px;
+    color: #222;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.buttons button:active {
+    transform: scale(0.85);
+}
+
+#play-btn {
+    font-size: 20px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.06);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
